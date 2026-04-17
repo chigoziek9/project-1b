@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card - Precision Crop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <article class="profile-card" data-testid="test-profile-card">
+            
+            <!-- Avatar Section -->
+            <figure class="profile-figure">
+                <div class="avatar-container">
+                    <label for="avatar-upload" class="avatar-label">
+                        <img 
+                            src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" 
+                            alt="User profile avatar" 
+                            id="display-avatar"
+                            data-testid="test-user-avatar"
+                        >
+                        <div class="upload-overlay"><span>Change</span></div>
+                    </label>
+                    <button id="remove-photo" class="btn-remove hidden">✕</button>
+                </div>
+
+                <input type="file" id="avatar-upload" accept="image/*" class="sr-only">
+
+                <!-- Crop Modal -->
+                <div id="crop-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <h3>Position & Zoom</h3>
+
+                        <div class="crop-window">
+                            <img id="crop-preview" src="" alt="Preview">
+                        </div>
+
+                        <div class="controls">
+                            <label for="zoom-slider">Zoom</label>
+                            <input type="range" id="zoom-slider" min="1" max="3" step="0.01" value="1">
+                        </div>
+
+                        <div class="modal-actions">
+                            <button id="save-crop" class="btn-primary">Apply</button>
+                            <button id="cancel-crop" class="btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </figure>
+
+            <!-- Content -->
+            <div class="profile-content">
+                <header>
+                    <h2 class="user-name" data-testid="test-user-name">Modestus Chigozie Kingsley</h2>
+                    <p class="user-bio" data-testid="test-user-bio">
+                        Creative frontend developer who enjoys crafting smooth UI experiences and clean designs.
+                    </p>
+                </header>
+
+                <!-- Time -->
+                <section class="time-section">
+                    <p>Current Epoch (ms):</p>
+                    <span class="epoch-time" data-testid="test-user-time">0</span>
+                </section>
+
+                <!-- Socials -->
+                <nav>
+                    <ul class="social-links" data-testid="test-user-social-links">
+                        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">💻 GitHub</a></li>
+                        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">🐦 Twitter</a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Hobbies -->
+                <section class="list-section">
+                    <h3>Hobbies</h3>
+                    <ul data-testid="test-user-hobbies">
+                        <li>🎨 UI Design</li>
+                        <li>🎧 Music</li>
+                        <li>✈️ Traveling</li>
+                    </ul>
+                </section>
+
+                <!-- Dislikes -->
+                <section class="list-section">
+                    <h3>Dislikes</h3>
+                    <ul data-testid="test-user-dislikes">
+                        <li>🐢 Slow apps</li>
+                        <li>📉 Bad UX</li>
+                        <li>📩 Spam</li>
+                    </ul>
+                </section>
+
+            </div>
+        </article>
+    </main>
+
+    <canvas id="crop-canvas" width="400" height="400" class="hidden"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
